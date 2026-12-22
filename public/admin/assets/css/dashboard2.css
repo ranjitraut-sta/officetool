@@ -1,0 +1,180 @@
+:root {
+    --dashboard2-primary: #7c4dff;
+    --dashboard2-secondary: #536dfe;
+    --dashboard2-success: #198754;
+    --dashboard2-info: #42a5f5;
+    --dashboard2-warning: #ffa726;
+    --dashboard2-danger: #ef5350;
+    --dashboard2-dark: #212529;
+    --dashboard2-light-bg: #f8f9fa;
+    --dashboard2-card-bg: #ffffff;
+    --dashboard2-text-muted: #6c757d;
+    --dashboard2-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+    --dashboard2-border-radius: 1rem;
+}
+
+
+.amd-dashboard2-container {
+
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+
+.amd-dashboard2-card {
+    background-color: var(--dashboard2-card-bg);
+    border-radius: var(--dashboard2-border-radius);
+    box-shadow: var(--dashboard2-shadow);
+    border: none;
+    overflow: hidden;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    height: 100%;
+}
+
+.amd-top-card1 {
+    background: rgb(124 145 255 / 25%);
+
+}
+
+.amd-top-card2 {
+    background: rgb(199 161 173 / 25%);
+
+}
+
+.amd-top-card3 {
+    background: rgb(71 118 141 / 26%);
+
+}
+
+
+
+.amd-dashboard2-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.1);
+}
+
+.amd-dashboard2-header {
+    border-bottom: 1px solid #e9ecef;
+    padding: 1.5rem;
+}
+
+.amd-dashboard2-body {
+    padding: 1.5rem;
+
+}
+
+
+.amd-dashboard2-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.amd-dashboard2-value {
+    color: rgb(77, 52, 136);
+    font-size: 2.25rem;
+    font-weight: 700;
+}
+
+.amd-dashboard2-trend {
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.25rem 0.5rem;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.amd-dashboard2-trend.up {
+    color: var(--dashboard2-success);
+    background-color: rgba(25, 135, 84, 0.1);
+}
+
+.amd-dashboard2-trend.down {
+    color: var(--dashboard2-danger);
+    background-color: rgba(239, 83, 80, 0.1);
+}
+
+.amd-dashboard2-trend i {
+    font-size: 0.8rem;
+    margin-right: 0.25rem;
+}
+
+/* New class for the smaller charts */
+.amd-dashboard2-small-chart-container {
+    position: relative;
+    height: 50px;
+    width: 80px;
+    flex-shrink: 0;
+}
+
+.amd-dashboard2-bar-chart-container {
+   
+    position: relative;
+    height: 200px;
+    width: 100%;
+}
+
+.amd-dashboard2-doughnut-chart-container {
+    position: relative;
+    height: 200px;
+    width: 100%;
+}
+
+.amd-dashboard2-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 0.5rem;
+}
+
+.amd-dashboard2-table-avatar {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    transition: transform 0.2s ease-in-out;
+}
+
+.amd-dashboard2-table-avatar:hover {
+    transform: scale(1.1);
+}
+
+.amd-dashboard2-progress-bar-container {
+    height: 6px;
+    background-color: #e9ecef;
+    border-radius: 3px;
+}
+
+.amd-dashboard2-progress-bar {
+    height: 100%;
+    border-radius: 3px;
+}
+
+.amd-dashboard2-list-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.amd-dashboard2-list-item:last-child {
+    border-bottom: none;
+}
+
+.amd-dashboard2-list-icon {
+    width: 3rem;
+    height: 3rem;
+    background-color: #f1f3f5;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    font-size: 1.5rem;
+}
+
+.amd-dashboard2-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+}

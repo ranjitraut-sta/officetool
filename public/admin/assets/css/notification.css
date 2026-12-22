@@ -1,0 +1,763 @@
+.amd-n-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  padding: 20px 0;
+  min-height: 80vh;
+  margin-top: 30px;
+}
+
+/* --- Header & Controls --- */
+.amd-n-header {
+  padding: 0 30px 15px 30px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.amd-filter-bar {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.amd-n-search-group {
+  position: relative;
+  flex-grow: 1;
+  min-width: 200px;
+}
+
+.amd-n-search-input {
+  width: 100%;
+  padding: 8px 15px 8px 35px;
+  border-radius: 8px;
+  border: 1px solid #eee;
+  background: #f9f9f9;
+}
+
+.amd-n-search-input:focus {
+  outline: none;
+  border-color: #ddd;
+  background: #fff;
+}
+
+.amd-n-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  font-size: 0.8rem;
+}
+
+.amd-n-date-input {
+  padding: 8px 15px;
+  border-radius: 8px;
+  border: 1px solid #eee;
+  background: #f9f9f9;
+  color: #666;
+}
+
+/* --- Tabs --- */
+.amd-tab-row {
+  padding: 6px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.amd-n-tabs {
+  display: flex;
+  gap: 30px;
+  margin-top: 0;
+}
+
+.amd-n-tab-item {
+  padding: 15px 0;
+  cursor: pointer;
+  position: relative;
+  font-weight: 500;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.amd-n-tab-item:hover {
+  color: #000;
+}
+
+.amd-n-tab-item.active {
+  color: #000;
+  font-weight: 600;
+}
+
+.amd-n-tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: #333;
+  border-radius: 3px 3px 0 0;
+}
+
+.amd-badge-pill {
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.amd-badge-red {
+  background-color: #ffcccc;
+  color: #d63031;
+}
+
+.amd-badge-gray {
+  background-color: #eee;
+  color: #555;
+}
+
+/* --- List Row Styles --- */
+.amd-n-list-container {
+  padding: 0;
+}
+
+.amd-n-row {
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #cacaca;
+  transition: all 0.3s ease;
+  position: relative;
+  cursor: pointer;
+}
+
+.amd-n-row:hover {
+  background-color: #fcfcfc;
+  transition: all 0.3s ease;
+  transform: scale(1.01);
+  box-shadow: 0 6px 5px rgba(0, 0, 0, 0.1);
+}
+
+.amd-n-row.unread {
+  background-color: #e6e1ff80;
+}
+
+.amd-n-row.selected {
+  background-color: #fffbf0 !important;
+}
+
+.unread-icon {
+  background: var(--amd-primary-color) !important;
+  color: white !important;
+}
+
+.amd-n-row.d-none {
+  display: none !important;
+}
+
+.amd-checkbox {
+  margin-right: 20px;
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  z-index: 2;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.amd-n-type-icon {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  background: white;
+  flex-shrink: 0;
+  color: #555;
+}
+
+.amd-n-content {
+  flex-grow: 1;
+  font-size: 0.95rem;
+  margin-right: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.amd-n-content strong {
+  color: #000;
+  font-weight: 600;
+}
+
+
+/* 1. The Checked State */
+.amd-checkbox:checked {
+  background-color: rgba(197, 8, 8, 0.76) !important;
+  border-color: red !important;
+}
+
+/* 2. The Focus State (When tabbing or clicking) */
+.amd-checkbox:focus {
+  border-color: red !important;
+  box-shadow: 0 0 0 0.25rem rgba(255, 0, 0, 0.25) !important;
+  outline: none;
+}
+
+
+/* --- DESKTOP SLIDE EFFECT --- */
+.amd-right-meta {
+  width: 140px;
+  height: 40px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.amd-n-date {
+  font-size: 0.85rem;
+  color: #999;
+  position: absolute;
+  right: 0;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transform: translateX(0);
+  opacity: 1;
+  white-space: nowrap;
+}
+
+.amd-desktop-actions {
+  position: absolute;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transform: translateX(100%);
+  opacity: 0;
+  z-index: 5;
+}
+
+.amd-n-row:hover .amd-n-date {
+  transform: translateX(-20px);
+  opacity: 0;
+}
+
+.amd-n-row:hover .amd-desktop-actions {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.amd-n-action-btn {
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  transition: 0.2s;
+  cursor: pointer;
+  padding: 0;
+}
+
+.amd-btn-check:hover {
+  background: #28a745;
+  color: white;
+  border-color: #28a745;
+  box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+}
+
+.amd-btn-undo:hover {
+  background: #ffc107;
+  color: white;
+  border-color: #ffc107;
+}
+
+.amd-btn-delete:hover {
+  background: #dc3545;
+  color: white;
+  border-color: #dc3545;
+}
+
+/* --- MOBILE VIEW CONFIGURATION --- */
+.amd-mobile-dropdown {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .amd-n-row {
+    padding: 16px 16px 23px 7px;
+    flex-wrap: nowrap;
+    padding-right: 12px;
+    position: relative;
+  }
+
+  .amd-n-content {
+    white-space: nowrap;
+    width: auto;
+    order: 0;
+    margin-left: 0;
+    font-size: 14px;
+    margin-right: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-grow: 1;
+    min-width: 0;
+  }
+
+  .amd-checkbox {
+    margin-right: 12px;
+  }
+
+  .amd-n-type-icon {
+    margin-right: 12px;
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Reset Desktop Meta Wrapper */
+  .amd-right-meta {
+    position: static;
+    width: auto;
+    height: auto;
+    display: contents;
+    /* Removes wrapper influence */
+  }
+
+  /* --- DATE BOTTOM RIGHT LOGIC --- */
+  .amd-n-date {
+    position: absolute !important;
+    /* Force absolute positioning relative to row */
+    bottom: 6px;
+    right: 5px;
+    /* Positioned to the left of the 3-dots */
+    opacity: 1 !important;
+    transform: none !important;
+    font-size: 0.7rem;
+    color: #999;
+    z-index: 1;
+  }
+
+  .amd-desktop-actions {
+    display: none !important;
+  }
+
+  /* Mobile 3-Dot Menu */
+  .amd-mobile-dropdown {
+    display: block;
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+  }
+
+  .amd-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .amd-n-header {
+    padding: 0 11px 15px 11px;
+
+  }
+
+  .amd-tab-row {
+    padding: 0 11px;
+  }
+
+  .amd-n-tabs {
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .amd-tab-row {
+    /* flex-direction: column; */
+    align-items: center;
+    gap: 9px;
+    padding-bottom: 10px;
+  }
+}
+
+
+/* ============================================
+           CSS VARIABLES
+           ============================================ */
+:root {
+  --primary-blue: #2563eb;
+  --text-dark: #1f2937;
+  --text-grey: #6b7280;
+  --bg-light: #f9fafb;
+  --white: #ffffff;
+}
+
+/* ============================================
+           NOTIFICATION DROPDOWN & PANEL
+           ============================================ */
+.notification-dropdown {
+  position: relative;
+}
+
+.notification-panel {
+  border-radius: 12px !important;
+  height: 564px !important;
+  overflow: hidden;
+  box-shadow: 0 5px 10px rgb(0 0 0 / 27%) !important;
+  animation: slideDropDown 0.7s ease forwards;
+  transform-origin: top center;
+}
+
+@keyframes slideDropDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px) scaleY(0.8);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translateY(10px) scaleY(1.05);
+  }
+
+  80% {
+    transform: translateY(-5px) scaleY(0.95);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+/* ============================================
+           BELL ICON & BADGE
+           ============================================ */
+.notif-bell {
+  cursor: pointer;
+  font-size: 20px;
+  position: relative;
+}
+
+.badge-count {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  background: #ef4444;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* ============================================
+           CHAT LIST
+           ============================================ */
+.chat-list {
+  max-height: 475px !important;
+}
+
+/* ============================================
+           CHAT HEADER
+           ============================================ */
+.chat-header {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px;
+  box-shadow: 0 1px 6px #bfbfbf;
+  font-weight: 600;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  border-bottom: 2px solid var(--amd-primary-light);
+}
+
+.chat-header h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: rgb(77, 77, 77) !important;
+  border: 0 !important;
+  margin-bottom: -12px !important;
+}
+
+/* ============================================
+           CHAT NAV (Bottom Navigation)
+           ============================================ */
+.chat-nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 12px 0;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 1px 6px #bfbfbf;
+  border-top: 2px solid var(--amd-primary-light);
+  z-index: 10;
+}
+
+/* ============================================
+           CHAT CARD
+           ============================================ */
+.chat-card {
+  box-shadow: 0 2px 4px rgb(0 0 0 / 24%) !important;
+  position: relative;
+  overflow: visible;
+}
+
+.chat-card:hover {
+  background-color: #ffffffff !important;
+}
+
+.chat-card.unread {
+  background: #fdf0ff;
+  border-left: 2px solid #c0b3ff;
+}
+
+/* ============================================
+           CHAT INFO & CONTENT
+           ============================================ */
+.chat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-msg {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 2;
+  line-height: 1.4em;
+  margin-left: 22px;
+  margin-bottom: 4px;
+  max-height: calc(1.4em * 3);
+  color: #5f5f5f !important;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.name {
+  text-transform: capitalize;
+  font-weight: 600;
+  display: flex;
+}
+
+.name i {
+  margin-top: 6px;
+  color: var(--amd-primary-color);
+}
+
+/* ============================================
+           CHAT META (Date & Actions)
+           ============================================ */
+.chat-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0;
+  opacity: 0.7;
+  font-size: 12px;
+}
+
+.chat-date {
+  font-weight: bold;
+}
+
+.chat-meta .chat-date i {
+  color: var(--amd-primary-color);
+  font-size: 13px;
+}
+
+.chat-time {
+  font-size: 12px;
+}
+
+/* ============================================
+           BUTTON GROUP & ACTIONS
+           ============================================ */
+.notification-btn-group-action {
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+
+/* Mark Read & Delete Buttons */
+.chat-meta .chat-delete-btn,
+.chat-meta .chat-markread-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 6px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Mark Read Button - Unread State */
+.chat-meta .chat-markread-btn:not(.read-done) i {
+  color: #6b7280;
+}
+
+.chat-meta .chat-markread-btn:hover:not(.read-done):not(:disabled) {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Mark Read Button - Read State (Highlighted) */
+.chat-meta .chat-markread-btn.read-done {
+  color: var(--amd-primary-color) !important;
+}
+
+.chat-meta .chat-markread-btn.read-done i {
+  color: var(--amd-primary-color) !important;
+}
+
+.chat-meta .chat-markread-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+/* Delete Button */
+.chat-meta .chat-delete-btn i {
+  font-size: 13px;
+  color: red;
+}
+
+.chat-delete-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Mark All Read Button */
+.btn-mark-all,
+.btn-view-all {
+  color: rgb(57, 57, 57) !important;
+  text-decoration: none;
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+}
+
+.btn-mark-all:hover,
+.btn-view-all:hover {
+  text-decoration: underline;
+  color: var(--amd-primary-color) !important;
+}
+
+.btn-mark-all:hover i {
+  color: var(--amd-primary-color) !important;
+  text-decoration: underline;
+}
+
+/* ============================================
+           BADGES & INDICATORS
+           ============================================ */
+.new-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #e03e2f;
+  color: white;
+  font-weight: 700;
+  font-size: 11px;
+  padding: 0px 6px;
+  border-top-right-radius: 9px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  pointer-events: none;
+  user-select: none;
+}
+
+.unread-dot {
+  width: 8px;
+  height: 8px;
+  background: #3b82f6;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+/* ============================================
+           MENU OPTIONS (Legacy - if still used)
+           ============================================ */
+.notification-menu {
+  position: relative;
+  display: inline-block;
+  margin-left: auto;
+  cursor: pointer;
+}
+
+.menu-btn {
+  font-size: 18px;
+  padding: 0 5px;
+}
+
+.menu-options {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 20px;
+  background: #f5f5f5ff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  z-index: 100;
+  min-width: 100px;
+  box-shadow: 0 2px 6px rgba(255, 255, 255, 0.15);
+}
+
+.menu-options.show {
+  display: block;
+}
+
+.menu-options button {
+  width: 100%;
+  padding: 5px 10px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-options button:hover {
+  background-color: #e9dadaff;
+}
+
+/* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+@media(max-width:768px) {
+  .chat-header h2 {
+    font-size: 1rem !important;
+  }
+
+  .name {
+    font-size: 0.8rem !important;
+  }
+
+  .chat-msg {
+    font-size: 0.6rem !important;
+  }
+}
