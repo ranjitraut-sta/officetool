@@ -11,7 +11,6 @@ interface UserRepositoryInterface extends BaseRepositoryInterface
     public function keepLastLogin($userId);
     public function getAllActiveUsers();
     public function getBaseQuery();
-    public function checkUserEnrollment($userId);
     public function getTotalUserInSystem();
     public function isUserLoggedIn($name);
     public function findByEmail($email);

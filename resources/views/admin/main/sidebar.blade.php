@@ -58,7 +58,7 @@
                         'title' => 'My Leaves',
                         'route' => 'leave.index',
                         'route_pattern' => 'leave.*',
-                        'permission' => ['controller' => 'LeaveControllers', 'method' => 'index'],
+                        'permission' => ['controller' => 'MainLeaveController', 'method' => 'index'],
                     ],
                     [
                         'title' => 'All Leaves',

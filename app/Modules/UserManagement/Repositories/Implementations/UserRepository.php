@@ -43,11 +43,6 @@ class UserRepository extends BaseRepository implements UserRepositoryInterface
             ->select('users.*', 'roles.name as role_name');
     }
 
-    public function checkUserEnrollment($userId)
-    {
-        return DB::table('course_enrollments')->where('user_id', $userId)->exists();
-    }
-
     public function getTotalUserInSystem()
     {
         return DB::table('users')->count();

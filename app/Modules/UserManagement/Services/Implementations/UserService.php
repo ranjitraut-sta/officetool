@@ -118,15 +118,6 @@ class UserService extends BaseService implements UserServiceInterface
 
     public function deleteRecord(int $id)
     {
-        $checkUserEnrollment = $this->repository->checkUserEnrollment($id);
-
-        if ($checkUserEnrollment) {
-            return [
-                'status' => false,
-                'message' => 'This user has enrolled in a course. You cannot delete this user.',
-            ];
-        }
-
         $this->repository->deleteRecord($id);
 
         return [
