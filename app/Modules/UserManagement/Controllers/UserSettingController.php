@@ -9,6 +9,7 @@ use App\Modules\UserManagement\Services\Interfaces\UserSettingServiceInterface;
 class UserSettingController extends Controller
 {
     protected $userSettingService;
+
     private string $viewPrefix = 'UserManagement::setting.';
 
     public function __construct(UserSettingServiceInterface $userSettingService)

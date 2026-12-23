@@ -2,17 +2,17 @@
 
 namespace App\Modules\Notification\Listeners;
 
-use App\Modules\Notification\Events\LeaveNotificationSent;
+use App\Modules\Notification\Events\NotificationSent;
 use App\Models\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\Mail;
 
-class SendLeaveNotificationListener implements ShouldQueue
+class SendNotificationListener implements ShouldQueue
 {
     use InteractsWithQueue;
 
-    public function handle(LeaveNotificationSent $event): void
+    public function handle(NotificationSent $event): void
     {
         $user = User::find($event->userId);
 
@@ -20,7 +20,7 @@ class SendLeaveNotificationListener implements ShouldQueue
             return;
         }
 
-        Mail::send('notification::emails.leave-notification', [
+        Mail::send('notification::emails.notification', [
             'title' => $event->title,
             'body' => $event->body,
             'user' => $user,

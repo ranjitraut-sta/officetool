@@ -18,8 +18,8 @@ class EventServiceProvider extends ServiceProvider
         Registered::class => [
             SendEmailVerificationNotification::class,
         ],
-        \App\Modules\Notification\Events\LeaveNotificationSent::class => [
-            \App\Modules\Notification\Listeners\SendLeaveNotificationListener::class,
+        \App\Modules\Notification\Events\NotificationSent::class => [
+            \App\Modules\Notification\Listeners\SendNotificationListener::class,
         ],
     ];
 

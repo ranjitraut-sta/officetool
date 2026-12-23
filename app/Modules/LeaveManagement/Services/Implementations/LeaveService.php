@@ -83,20 +83,15 @@ class LeaveService extends BaseService implements LeaveServiceInterface
         ];
 
         // Notify employee (confirmation)
-        $this->notificationService->sendLeaveAppliedNotification($userId, $leaveData);
+        $this->notificationService->notifyUser($userId, 'leave_applied', 'Leave Request Submitted',
+            'Your leave request from ' . $leave->start_date->format('Y-m-d') . ' to ' . $leave->end_date->format('Y-m-d') . ' has been submitted.',
+            $leaveData);
 
         // Notify all admins / superadmins
-        $adminUsers = $this->getAdminUsers();
-        if ($adminUsers->count() > 0) {
-            foreach ($adminUsers as $admin) {
-                $this->notificationService->notifyUser(
-                    $admin->id,
-                    'leave_applied',
-                    'New Leave Request Submitted',
-                    'A new leave request from ' . $leave->user->name . ' (' . $leave->start_date->format('Y-m-d') . ' to ' . $leave->end_date->format('Y-m-d') . ') is pending your approval.',
-                    array_merge(['action' => 'Leave Applied'], $leaveData)
-                );
-            }
+        foreach ($this->getAdminUsers() as $admin) {
+            $this->notificationService->notifyUser($admin->id, 'leave_applied', 'New Leave Request Submitted',
+                'A new leave request from ' . $leave->user->name . ' (' . $leave->start_date->format('Y-m-d') . ' to ' . $leave->end_date->format('Y-m-d') . ') is pending your approval.',
+                array_merge(['action' => 'Leave Applied'], $leaveData));
         }
 
         return $leave;
@@ -104,7 +99,7 @@ class LeaveService extends BaseService implements LeaveServiceInterface
 
     private function getAdminUsers()
     {
-        return User::whereHas('role', function ($query) {
+        return \App\Models\User::whereHas('role', function ($query) {
             $query->whereIn('name', ['admin', 'superadmin'])->orWhere('is_superadmin', true);
         })->get();
     }
@@ -187,20 +182,15 @@ class LeaveService extends BaseService implements LeaveServiceInterface
             ];
 
             // Notify employee (confirmation)
-            $this->notificationService->sendLeaveCancelledNotification($userId, $cancelData);
+            $this->notificationService->notifyUser($userId, 'leave_cancelled', 'Leave Request Cancelled',
+                'Your leave request from ' . $leave->start_date->format('Y-m-d') . ' to ' . $leave->end_date->format('Y-m-d') . ' has been cancelled.',
+                $cancelData);
 
             // Notify all admins / superadmins
-            $adminUsers = $this->getAdminUsers();
-            if ($adminUsers->count() > 0) {
-                foreach ($adminUsers as $admin) {
-                    $this->notificationService->notifyUser(
-                        $admin->id,
-                        'leave_cancelled',
-                        'Leave Request Cancelled',
-                        'A leave request from ' . $leave->user->name . ' (' . $leave->start_date->format('Y-m-d') . ' to ' . $leave->end_date->format('Y-m-d') . ') has been cancelled.',
-                        array_merge(['action' => 'Leave Cancelled'], $cancelData)
-                    );
-                }
+            foreach ($this->getAdminUsers() as $admin) {
+                $this->notificationService->notifyUser($admin->id, 'leave_cancelled', 'Leave Request Cancelled',
+                    'A leave request from ' . $leave->user->name . ' (' . $leave->start_date->format('Y-m-d') . ' to ' . $leave->end_date->format('Y-m-d') . ') has been cancelled.',
+                    array_merge(['action' => 'Leave Cancelled'], $cancelData));
             }
 
             return true;
@@ -274,21 +264,17 @@ class LeaveService extends BaseService implements LeaveServiceInterface
             ];
 
             // Notify employee
-            $this->notificationService->sendLeaveApprovedNotification((int) $leave->user_id, $approveData);
+            $this->notificationService->notifyUser((int) $leave->user_id, 'leave_approved', 'Leave Request Approved',
+                'Your leave request from ' . $leave->start_date->format('Y-m-d') . ' to ' . $leave->end_date->format('Y-m-d') . ' has been approved.',
+                $approveData);
 
             // Notify superadmin
-            $superAdminUsers = User::where('is_superadmin', true)->orWhereHas('role', function ($query) {
+            foreach (\App\Models\User::where('is_superadmin', true)->orWhereHas('role', function ($query) {
                 $query->where('name', 'superadmin');
-            })->get();
-
-            foreach ($superAdminUsers as $superAdmin) {
-                $this->notificationService->notifyUser(
-                    $superAdmin->id,
-                    'leave_approved',
-                    'Leave Request Approved',
+            })->get() as $superAdmin) {
+                $this->notificationService->notifyUser($superAdmin->id, 'leave_approved', 'Leave Request Approved',
                     'Leave request from ' . $leave->user->name . ' (' . $leave->start_date->format('Y-m-d') . ' to ' . $leave->end_date->format('Y-m-d') . ') has been approved by ' . ($leave->approver->name ?? 'Admin') . '.',
-                    array_merge(['action' => 'Leave Approved'], $approveData)
-                );
+                    array_merge(['action' => 'Leave Approved'], $approveData));
             }
 
             return $leave;
@@ -335,21 +321,17 @@ class LeaveService extends BaseService implements LeaveServiceInterface
             ];
 
             // Notify employee
-            $this->notificationService->sendLeaveRejectedNotification((int) $leave->user_id, $rejectData);
+            $this->notificationService->notifyUser((int) $leave->user_id, 'leave_rejected', 'Leave Request Rejected',
+                'Your leave request from ' . $leave->start_date->format('Y-m-d') . ' to ' . $leave->end_date->format('Y-m-d') . ' has been rejected.',
+                $rejectData);
 
             // Notify superadmin
-            $superAdminUsers = User::where('is_superadmin', true)->orWhereHas('role', function ($query) {
+            foreach (\App\Models\User::where('is_superadmin', true)->orWhereHas('role', function ($query) {
                 $query->where('name', 'superadmin');
-            })->get();
-
-            foreach ($superAdminUsers as $superAdmin) {
-                $this->notificationService->notifyUser(
-                    $superAdmin->id,
-                    'leave_rejected',
-                    'Leave Request Rejected',
+            })->get() as $superAdmin) {
+                $this->notificationService->notifyUser($superAdmin->id, 'leave_rejected', 'Leave Request Rejected',
                     'Leave request from ' . $leave->user->name . ' (' . $leave->start_date->format('Y-m-d') . ' to ' . $leave->end_date->format('Y-m-d') . ') has been rejected by ' . ($leave->rejecter->name ?? 'Admin') . '.',
-                    array_merge(['action' => 'Leave Rejected'], $rejectData)
-                );
+                    array_merge(['action' => 'Leave Rejected'], $rejectData));
             }
 
             return $leave;

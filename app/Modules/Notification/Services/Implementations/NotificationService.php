@@ -3,7 +3,7 @@
 namespace App\Modules\Notification\Services\Implementations;
 
 use App\Core\Services\Implementation\BaseService;
-use App\Modules\Notification\Events\LeaveNotificationSent;
+use App\Modules\Notification\Events\NotificationSent;
 use App\Modules\Notification\Models\Notification;
 use App\Modules\Notification\Repositories\Interfaces\NotificationRepositoryInterface;
 use App\Modules\Notification\Services\Interfaces\NotificationServiceInterface;
@@ -32,53 +32,9 @@ class NotificationService extends BaseService implements NotificationServiceInte
             'data' => $data,
         ]);
 
-        event(new LeaveNotificationSent($userId, $type, $title, $message, $data));
+        event(new NotificationSent($userId, $type, $title, $message, $data));
 
         return $notification;
-    }
-
-    public function sendLeaveAppliedNotification(int $userId, array $leaveData)
-    {
-        return $this->notifyUser(
-            $userId,
-            'leave_applied',
-            'Leave Request Submitted',
-            'Your leave request from ' . $leaveData['start_date'] . ' to ' . $leaveData['end_date'] . ' has been submitted.',
-            array_merge(['action' => 'Leave Applied'], $leaveData)
-        );
-    }
-
-    public function sendLeaveApprovedNotification(int $userId, array $leaveData)
-    {
-        return $this->notifyUser(
-            $userId,
-            'leave_approved',
-            'Leave Request Approved',
-            'Your leave request from ' . $leaveData['start_date'] . ' to ' . $leaveData['end_date'] . ' has been approved.',
-            array_merge(['action' => 'Leave Approved'], $leaveData)
-        );
-    }
-
-    public function sendLeaveRejectedNotification(int $userId, array $leaveData)
-    {
-        return $this->notifyUser(
-            $userId,
-            'leave_rejected',
-            'Leave Request Rejected',
-            'Your leave request from ' . $leaveData['start_date'] . ' to ' . $leaveData['end_date'] . ' has been rejected.',
-            array_merge(['action' => 'Leave Rejected'], $leaveData)
-        );
-    }
-
-    public function sendLeaveCancelledNotification(int $userId, array $leaveData)
-    {
-        return $this->notifyUser(
-            $userId,
-            'leave_cancelled',
-            'Leave Request Cancelled',
-            'Your leave request from ' . $leaveData['start_date'] . ' to ' . $leaveData['end_date'] . ' has been cancelled.',
-            array_merge(['action' => 'Leave Cancelled'], $leaveData)
-        );
     }
 
     public function paginateForUser(int $userId, int $perPage, array $filters = [])
