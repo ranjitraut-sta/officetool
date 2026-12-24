@@ -7,19 +7,19 @@ use App\Modules\DashboardManagement\Services\Interfaces\DashboardManagementServi
 
 class DashboardManagementController extends BaseController
 {
-    protected $service, $userService;
+    protected $service;
 
     public function __construct(
         DashboardManagementServiceInterface $service
-        )
+    )
     {
         $this->service = $service;
     }
 
     public function AdminLayout()
     {
-        $data = $this->prepareCommonData('Dashboard Management');
-        $data['userReport'] = $this->service->getAdminUserStats();
+        $data = $this->prepareCommonData('Dashboard');
+        $data['allStats'] = $this->service->getAllDashboardStats();
 
         return view('dashboardmanagement::index', ['data' => $data]);
     }

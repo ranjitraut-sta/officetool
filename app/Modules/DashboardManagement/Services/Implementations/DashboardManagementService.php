@@ -14,9 +14,45 @@ class DashboardManagementService extends BaseService implements DashboardManagem
         parent::__construct($repository);
     }
 
-
     public function getAdminUserStats()
     {
         return $this->repository->getAdminUserStats();
+    }
+
+    public function getLeaveStats()
+    {
+        return $this->repository->getLeaveStats();
+    }
+
+    public function getTaskStats()
+    {
+        return $this->repository->getTaskStats();
+    }
+
+    public function getMessageStats()
+    {
+        return $this->repository->getMessageStats();
+    }
+
+    public function getCalendarStats()
+    {
+        return $this->repository->getCalendarStats();
+    }
+
+    public function getQrStats()
+    {
+        return $this->repository->getQrStats();
+    }
+
+    public function getAllDashboardStats()
+    {
+        return [
+            'userReport' => $this->getAdminUserStats(),
+            'leaveStats' => $this->getLeaveStats(),
+            'taskStats' => $this->getTaskStats(),
+            'messageStats' => $this->getMessageStats(),
+            'calendarStats' => $this->getCalendarStats(),
+            'qrStats' => $this->getQrStats(),
+        ];
     }
 }

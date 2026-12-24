@@ -21,14 +21,10 @@ class DashboardManagementRepository extends BaseRepository implements DashboardM
         $startOfPrevMonth = $now->copy()->subMonth()->startOfMonth();
         $endOfPrevMonth = $now->copy()->subMonth()->endOfMonth();
 
-        // Total Users
         $totalUsers = DB::table('users')->count();
-
-        // Active / Inactive Users
         $activeUsers = DB::table('users')->where('status', 1)->count();
         $inactiveUsers = $totalUsers - $activeUsers;
 
-        // New Registrations
         $newRegistrationsToday = DB::table('users')
             ->whereDate('created_at', $now->toDateString())
             ->count();
@@ -41,7 +37,6 @@ class DashboardManagementRepository extends BaseRepository implements DashboardM
             ->whereBetween('created_at', [$startOfMonth, $now])
             ->count();
 
-        // Monthly Growth
         $newRegistrationsPrevMonth = DB::table('users')
             ->whereBetween('created_at', [$startOfPrevMonth, $endOfPrevMonth])
             ->count();
@@ -50,12 +45,11 @@ class DashboardManagementRepository extends BaseRepository implements DashboardM
             ? round((($newRegistrationsThisMonth - $newRegistrationsPrevMonth) / $newRegistrationsPrevMonth) * 100, 2)
             : 100;
 
-        // Role Breakdown
         $roleCounts = DB::table('users')
-            ->join('roles', 'users.role_id', '=', 'roles.id')  // join roles table
+            ->join('roles', 'users.role_id', '=', 'roles.id')
             ->select('roles.name as role_name', DB::raw('count(*) as count'))
             ->groupBy('roles.name')
-            ->pluck('count', 'role_name')  // returns ['Student' => 900, 'Instructor' => 300, ...]
+            ->pluck('count', 'role_name')
             ->toArray();
 
         return [
@@ -76,5 +70,82 @@ class DashboardManagementRepository extends BaseRepository implements DashboardM
         ];
     }
 
+    public function getLeaveStats()
+    {
+        $total = DB::table('leave_requests')->count();
+        $pending = DB::table('leave_requests')->where('status', 'pending')->count();
+        $approved = DB::table('leave_requests')->where('status', 'approved')->count();
+        $rejected = DB::table('leave_requests')->where('status', 'rejected')->count();
+        $cancelled = DB::table('leave_requests')->where('status', 'cancelled')->count();
 
+        return [
+            'total' => $total,
+            'pending' => $pending,
+            'approved' => $approved,
+            'rejected' => $rejected,
+            'cancelled' => $cancelled,
+        ];
+    }
+
+    public function getTaskStats()
+    {
+        $total = DB::table('tasks')->count();
+        $pending = DB::table('tasks')->where('status', 'pending')->count();
+        $inProgress = DB::table('tasks')->where('status', 'in_progress')->count();
+        $completed = DB::table('tasks')->where('status', 'completed')->count();
+        $cancelled = DB::table('tasks')->where('status', 'cancelled')->count();
+
+        return [
+            'total' => $total,
+            'pending' => $pending,
+            'in_progress' => $inProgress,
+            'completed' => $completed,
+            'cancelled' => $cancelled,
+        ];
+    }
+
+    public function getMessageStats()
+    {
+        $total = DB::table('messages')->count();
+        $unread = DB::table('messages')->whereNull('read_at')->count();
+        $sent = DB::table('messages')->where('sender_id', auth()->id())->count();
+        $received = DB::table('messages')->where('receiver_id', auth()->id())->count();
+
+        return [
+            'total' => $total,
+            'unread' => $unread,
+            'sent' => $sent,
+            'received' => $received,
+        ];
+    }
+
+    public function getCalendarStats()
+    {
+        $total = DB::table('calendar_events')->count();
+        $upcoming = DB::table('calendar_events')
+            ->where('start_date', '>=', now()->toDateString())
+            ->count();
+        $today = DB::table('calendar_events')
+            ->where('start_date', now()->toDateString())
+            ->count();
+
+        return [
+            'total' => $total,
+            'upcoming' => $upcoming,
+            'today' => $today,
+        ];
+    }
+
+    public function getQrStats()
+    {
+        $total = DB::table('qr_records')->count();
+        $active = DB::table('qr_records')->where('is_active', true)->count();
+        $inactive = DB::table('qr_records')->where('is_active', false)->count();
+
+        return [
+            'total' => $total,
+            'active' => $active,
+            'inactive' => $inactive,
+        ];
+    }
 }
