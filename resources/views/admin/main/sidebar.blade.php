@@ -82,6 +82,39 @@
             ],
 
             [
+                'title' => 'Task Management',
+                'icon' => 'fas fa-tasks amd-icon-color4',
+                'iconColor' => 'icon-color-7',
+                'submenu' => [
+                    [
+                        'title' => 'My Tasks',
+                        'route' => 'task.index',
+                        'route_pattern' => 'task.index.*',
+                        'permission' => ['controller' => 'TaskManagementController', 'method' => 'index'],
+                    ],
+                    [
+                        'title' => 'All Tasks',
+                        'route' => 'task.all',
+                        'route_pattern' => 'task.all.*',
+                        'permission' => ['controller' => 'TaskManagementController', 'method' => 'all'],
+                    ],
+                ],
+            ],
+
+            [
+                'title' => 'Qr Generator',
+                'icon' => 'fas fa-qrcode amd-icon-color10',
+                'iconColor' => 'icon-color-6',
+                'submenu' => [
+                    [
+                        'title' => 'Qr Generator',
+                        'route' => 'qrgenerator.index',
+                        'route_pattern' => 'qrgenerator.index.*',
+                    ],
+                ],
+            ],
+
+            [
                 'title' => 'Media Library',
                 'icon' => 'fas fa-photo-video amd-icon-color4',
                 'iconColor' => 'icon-color-7',
