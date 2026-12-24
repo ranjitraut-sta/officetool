@@ -102,6 +102,32 @@
             ],
 
             [
+                'title' => 'Office Calendar',
+                'icon' => 'fas fa-calendar-alt amd-icon-color4',
+                'iconColor' => 'icon-color-7',
+                'submenu' => [
+                    [
+                        'title' => 'Calendar View',
+                        'route' => 'calendar.calendar',
+                        'route_pattern' => 'calendar.calendar.*',
+                        'permission' => ['controller' => 'CalendarEventController', 'method' => 'calendar'],
+                    ],
+                    [
+                        'title' => 'All Events',
+                        'route' => 'calendar.index',
+                        'route_pattern' => 'calendar.index.*',
+                        'permission' => ['controller' => 'CalendarEventController', 'method' => 'index'],
+                    ],
+                    [
+                        'title' => 'Add Event',
+                        'route' => 'calendar.create',
+                        'route_pattern' => 'calendar.create.*',
+                        'permission' => ['controller' => 'CalendarEventController', 'method' => 'create'],
+                    ],
+                ],
+            ],
+
+            [
                 'title' => 'Internal Messaging',
                 'icon' => 'fas fa-envelope amd-icon-color4',
                 'iconColor' => 'icon-color-7',
