@@ -113,8 +113,4 @@ class MainLeaveController extends BaseController
         }
     }
 
-    private function getCurrentLoginUserId(): int
-    {
-        return auth()->id();
-    }
 }
