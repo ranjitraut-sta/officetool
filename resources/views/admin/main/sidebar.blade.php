@@ -102,6 +102,32 @@
             ],
 
             [
+                'title' => 'Internal Messaging',
+                'icon' => 'fas fa-envelope amd-icon-color4',
+                'iconColor' => 'icon-color-7',
+                'submenu' => [
+                    [
+                        'title' => 'Inbox',
+                        'route' => 'messaging.inbox',
+                        'route_pattern' => 'messaging.inbox.*',
+                        'permission' => ['controller' => 'InternalMessagingController', 'method' => 'inbox'],
+                    ],
+                    [
+                        'title' => 'Sent',
+                        'route' => 'messaging.sent',
+                        'route_pattern' => 'messaging.sent.*',
+                        'permission' => ['controller' => 'InternalMessagingController', 'method' => 'sent'],
+                    ],
+                    [
+                        'title' => 'Compose',
+                        'route' => 'messaging.create',
+                        'route_pattern' => 'messaging.create.*',
+                        'permission' => ['controller' => 'InternalMessagingController', 'method' => 'create'],
+                    ],
+                ],
+            ],
+
+            [
                 'title' => 'Qr Generator',
                 'icon' => 'fas fa-qrcode amd-icon-color10',
                 'iconColor' => 'icon-color-6',

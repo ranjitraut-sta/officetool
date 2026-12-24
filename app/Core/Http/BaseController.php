@@ -45,7 +45,10 @@ class BaseController extends Controller
         return $dtoClass::fromArray($data);
     }
 
-
+    protected function getCurrentLoginUserId(): int
+    {
+        return auth()->id();
+    }
 
 
 }

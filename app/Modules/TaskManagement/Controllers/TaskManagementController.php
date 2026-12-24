@@ -133,9 +133,4 @@ class TaskManagementController extends BaseController
             return $this->redirectBackWithErrorMessage($e->getMessage());
         }
     }
-
-    private function getCurrentLoginUserId(): int
-    {
-        return auth()->id();
-    }
 }
